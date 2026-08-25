@@ -1,0 +1,135 @@
+7-Zip++ 1.1  (based on 7-Zip 26.02)
+===================================
+
+7-Zip++ is a fork of 7-Zip with a built-in dark theme and a handful of
+quality-of-life changes. It installs alongside a stock 7-Zip without the two
+interfering with each other: it uses its own program folder, its own registry
+key, its own shell-extension CLSID and its own file-type ProgIDs.
+
+
+Credits
+-------
+
+7-Zip
+    Copyright (c) 1999-2026 Igor Pavlov.
+    https://www.7-zip.org/
+    7-Zip++ is a derivative work of 7-Zip and is distributed under the same
+    licence. See License.txt and copying.txt.
+
+Dark mode
+    Copyright (c) 2024-2026 ozone10.
+    The dark theme comes from the Dark7zip project and the darkmodelib library.
+    https://github.com/ozone10/7zip-Dark7zip
+    https://github.com/ozone10/win32-darkmodelib
+    darkmodelib is licensed under the Mozilla Public License 2.0.
+
+7-Zip++ changes
+    Copyright (c) 2026 K-CORP.
+
+The application icon and artwork are 7-Zip's own, unchanged.
+
+
+What is different from 7-Zip
+----------------------------
+
+Theme picker
+    Tools > Options > Settings now has a Theme setting with three choices:
+
+      Light (vanilla)   the original, untouched 7-Zip appearance
+      Dark              the Dark7zip dark theme
+      Follow Windows    dark or vanilla, following the Windows app theme
+
+    The dark theme's file-list body is a solid near-black (0x202020) matching
+    the rest of the dark UI, rather than Dark7zip's lighter slate panel.
+
+High-DPI / display scaling
+    The programs are system-DPI aware, as upstream 7-Zip is. On high-DPI
+    displays the toolbar defaults to the large 48px icons, which stay legible
+    next to the DPI-scaled text; this is only a first-run default and the View
+    menu still toggles it.
+
+    The theme is applied when the program starts, so changing it offers to
+    restart 7-Zip++ for you. Re-theming a running instance only reaches the
+    windows that happen to be open, which leaves the rest of the UI in a
+    half-changed state - hence applying it cleanly at startup instead.
+
+    The setting is stored in HKCU\Software\7-Zip++\ColorMode.
+
+    If a 7zDark.ini file is placed next to 7zFM.exe it takes over, and the
+    picker is disabled. 7-Zip++ does not install one.
+
+"New Folder" names itself, WinRAR style
+    In the "Extract to" browser, the New Folder button used to create a folder
+    called "New Folder" and prompt for a name. It now works like WinRAR's: it
+    creates a folder named after the archive straight away - no prompt - and
+    drops it into in-place rename so you can adjust the name or just carry on:
+
+      pics.tar.gz  ->  pics
+      docs.7z      ->  docs
+
+    Pressing it again makes "pics (2)", "pics (3)", and so on. The full path
+    lands in the "Extract to" field, where it can still be edited before OK.
+
+    The same suggestion is used when copying files out of an open archive. In
+    the file manager, creating a folder with a file selected (F7) still prompts,
+    but pre-fills the selected file's name without its extension.
+
+    Because the Windows folder picker gives no way to change what its
+    "Make New Folder" button creates, these places use 7-Zip's own browse
+    dialog, which is themed to match.
+
+Trimmed context menu
+    The "Compress and email" entries are removed from both context menus.
+
+Windows 11 context menu
+    7-Zip already implements the interface Windows 11 wants (IExplorerCommand),
+    but the classic registration only reaches the legacy "Show more options"
+    menu. 7-Zip++ also ships a signed sparse MSIX package that publishes the
+    same commands to the main Windows 11 menu. Both menus are registered, so
+    the entries appear in whichever one Explorer shows.
+
+File associations from the installer
+    The installer's Tasks page can associate archive types with 7-Zip++
+    directly, instead of requiring a separate trip through Tools > Options >
+    System afterwards. It registers proper ProgIDs plus Application Capabilities
+    and a RegisteredApplications entry, so 7-Zip++ shows up as a candidate in
+    Windows' Default Apps.
+
+    Modern Windows will not let an installer silently take over a file type that
+    is already assigned to another program (the association is protected). So
+    when an archive type still belongs to something else, the installer offers,
+    on its final page, to open Windows' "Default apps" so you can set 7-Zip++
+    yourself. On a clean machine with no prior handler, the association takes
+    effect without that step.
+
+
+Coexisting with a stock 7-Zip
+-----------------------------
+
+    Program folder      %ProgramFiles%\7-Zip++
+    Settings            HKCU\Software\7-Zip++
+    Codec path          HKLM\Software\7-Zip++
+    Shell extension     CLSID {6FD0440C-DCCF-453C-914B-0A5FCEFECA83}
+    Context menu keys   shellex\...\7-Zip++
+    File type ProgIDs   7-ZipPP.<ext>
+    Window classes      7-Zip++::FM, 7-Zip++::Panel
+
+Stock 7-Zip uses "7-Zip" in each of those places, so both can be installed at
+once. File associations are the one thing they compete for, since only one
+program can be the handler for a given extension.
+
+
+Building from source
+--------------------
+
+Requirements: Visual Studio 2022 with the C++ toolset, the Windows 10/11 SDK,
+and Inno Setup 6 for the installer.
+
+    git clone https://github.com/ozone10/win32-darkmodelib DarkMode\lib
+    build-kpp.cmd x64 all
+    powershell -ExecutionPolicy Bypass -File installer\build-msix.ps1
+    "C:\Program Files (x86)\Inno Setup 6\ISCC.exe" installer\7-Zip++.iss
+
+build-kpp.cmd always wipes each project's output directory first: the 7-Zip
+makefiles do not track header dependencies, so an incremental build after
+editing a header links stale objects.

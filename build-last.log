@@ -1,0 +1,81 @@
+
+Microsoft (R) Program Maintenance Utility Version 14.44.35228.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+	if not exist "x64" mkdir "x64"
+	if not exist "x64/asm" mkdir "x64/asm"
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yc"StdAfx.h" -Fpx64/a.pch StdAfx.cpp
+StdAfx.cpp
+	ml64 -WX -c -Fox64/ ../../../../Asm/x86/Sort.asm
+Microsoft (R) Macro Assembler (x64) Version 14.44.35228.0
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+ Assembling: ../../../../Asm/x86/Sort.asm
+	rc  -fox64\resource.res resource.rc
+Microsoft (R) Windows (R) Resource Compiler Version 10.0.10011.16384
+Copyright (C) Microsoft Corporation.  All rights reserved.
+
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yu"StdAfx.h" -Fpx64/a.pch ../../../Common\IntToString.cpp ../../../Common\Lang.cpp ../../../Common\MyString.cpp ../../../Common\MyVector.cpp ../../../Common\NewHandler.cpp ../../../Common\Random.cpp ../../../Common\StringConvert.cpp ../../../Common\StringToInt.cpp ../../../Common\UTFConvert.cpp ../../../Common\Wildcard.cpp 
+IntToString.cpp
+Lang.cpp
+MyString.cpp
+MyVector.cpp
+NewHandler.cpp
+Random.cpp
+StringConvert.cpp
+StringToInt.cpp
+UTFConvert.cpp
+Wildcard.cpp
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yu"StdAfx.h" -Fpx64/a.pch ../../../Windows\DLL.cpp ../../../Windows\ErrorMsg.cpp ../../../Windows\FileDir.cpp ../../../Windows\FileFind.cpp ../../../Windows\FileIO.cpp ../../../Windows\FileName.cpp ../../../Windows\MemoryLock.cpp ../../../Windows\Menu.cpp ../../../Windows\ProcessUtils.cpp ../../../Windows\Registry.cpp ../../../Windows\ResourceString.cpp ../../../Windows\Shell.cpp ../../../Windows\Synchronization.cpp ../../../Windows\TimeUtils.cpp ../../../Windows\Window.cpp 
+DLL.cpp
+ErrorMsg.cpp
+FileDir.cpp
+FileFind.cpp
+FileIO.cpp
+FileName.cpp
+MemoryLock.cpp
+Menu.cpp
+ProcessUtils.cpp
+Registry.cpp
+ResourceString.cpp
+Shell.cpp
+Synchronization.cpp
+TimeUtils.cpp
+Window.cpp
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yu"StdAfx.h" -Fpx64/a.pch ../../../Windows/Control\Dialog.cpp ../../../Windows/Control\ListView.cpp 
+Dialog.cpp
+ListView.cpp
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yu"StdAfx.h" -Fpx64/a.pch ../../UI/Common\ArchiveName.cpp ../../UI/Common\CompressCall.cpp ../../UI/Common\ExtractingFilePath.cpp ../../UI/Common\ZipRegistry.cpp 
+ArchiveName.cpp
+CompressCall.cpp
+ExtractingFilePath.cpp
+ZipRegistry.cpp
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yu"StdAfx.h" -Fpx64/a.pch ../../UI/Explorer\DllExportsExplorer.cpp ../../UI/Explorer\ContextMenu.cpp ../../UI/Explorer\MyMessages.cpp 
+DllExportsExplorer.cpp
+ContextMenu.cpp
+MyMessages.cpp
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O1 -Yu"StdAfx.h" -Fpx64/a.pch ../../UI/FileManager\FormatUtils.cpp ../../UI/FileManager\HelpUtils.cpp ../../UI/FileManager\LangUtils.cpp ../../UI/FileManager\ProgramLocation.cpp ../../UI/FileManager\PropertyName.cpp ../../UI/FileManager\RegistryUtils.cpp 
+FormatUtils.cpp
+HelpUtils.cpp
+LangUtils.cpp
+ProgramLocation.cpp
+PropertyName.cpp
+RegistryUtils.cpp
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O2  ../../../../C\CpuArch.c ../../../../C\Threads.c 
+CpuArch.c
+Threads.c
+	cl    -DZ7_LANG -Gr -nologo -c -Fox64/ -Wall -WX -EHsc -Gy -GR- -GF -GL -Gw -std:c++20 -Zc:enumTypes -MT -GS- -Zc:wchar_t -Zc:throwingNew -MP16 -O2 ../../../../DarkMode/lib/src\Darkmodelib.cpp ../../../../DarkMode/lib/src\DmlibColor.cpp ../../../../DarkMode/lib/src\DmlibDpi.cpp ../../../../DarkMode/lib/src\DmlibHook.cpp ../../../../DarkMode/lib/src\DmlibIni.cpp ../../../../DarkMode/lib/src\DmlibPaintHelper.cpp ../../../../DarkMode/lib/src\DmlibSubclass.cpp ../../../../DarkMode/lib/src\DmlibSubclassControl.cpp ../../../../DarkMode/lib/src\DmlibSubclassWindow.cpp ../../../../DarkMode/lib/src\DmlibWinApi.cpp  -I../../../../DarkMode/lib/include
+Darkmodelib.cpp
+DmlibColor.cpp
+DmlibDpi.cpp
+DmlibHook.cpp
+DmlibIni.cpp
+DmlibPaintHelper.cpp
+DmlibSubclass.cpp
+DmlibSubclassControl.cpp
+DmlibSubclassWindow.cpp
+DmlibWinApi.cpp
+	link  -nologo -OPT:REF -OPT:ICF -INCREMENTAL:NO /LTCG /LARGEADDRESSAWARE /DEPENDENTLOADFLAG:0x800 /BREPRO -DLL -DEF:Explorer.def -out:x64\7-zip.dll x64\StdAfx.obj    x64\IntToString.obj  x64\Lang.obj  x64\MyString.obj  x64\MyVector.obj  x64\NewHandler.obj  x64\Random.obj  x64\StringConvert.obj  x64\StringToInt.obj  x64\UTFConvert.obj  x64\Wildcard.obj  x64\DLL.obj  x64\ErrorMsg.obj  x64\FileDir.obj  x64\FileFind.obj  x64\FileIO.obj  x64\FileName.obj  x64\MemoryLock.obj  x64\Menu.obj  x64\ProcessUtils.obj  x64\Registry.obj  x64\ResourceString.obj  x64\Shell.obj  x64\Synchronization.obj  x64\TimeUtils.obj  x64\Window.obj  x64\Dialog.obj  x64\ListView.obj    x64\ArchiveName.obj  x64\CompressCall.obj  x64\ExtractingFilePath.obj  x64\ZipRegistry.obj      x64\DllExportsExplorer.obj  x64\ContextMenu.obj  x64\MyMessages.obj  x64\FormatUtils.obj  x64\HelpUtils.obj  x64\LangUtils.obj  x64\ProgramLocation.obj  x64\PropertyName.obj  x64\RegistryUtils.obj                                  x64\CpuArch.obj  x64\Threads.obj    x64\Sort.obj  x64\resource.res  x64\Darkmodelib.obj  x64\DmlibColor.obj  x64\DmlibDpi.obj  x64\DmlibHook.obj  x64\DmlibIni.obj  x64\DmlibPaintHelper.obj  x64\DmlibSubclass.obj  x64\DmlibSubclassControl.obj  x64\DmlibSubclassWindow.obj  x64\DmlibWinApi.obj  htmlhelp.lib comdlg32.lib Mpr.lib Gdi32.lib oleaut32.lib ole32.lib user32.lib advapi32.lib shell32.lib
+   Creating library x64\7-zip.lib and object x64\7-zip.exp
+Generating code
+Finished generating code

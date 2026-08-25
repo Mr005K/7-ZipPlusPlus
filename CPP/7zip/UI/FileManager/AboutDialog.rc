@@ -1,0 +1,36 @@
+#include "AboutDialogRes.h"
+#include "../../GuiCommon.rc"
+#include "../../MyVersion.h"
+
+#define xc 190
+#define yc 168
+
+#define y 140
+
+IDI_LOGO ICON "../../UI/FileManager/7zipLogo.ico"
+
+#ifndef SS_REALSIZEIMAGE
+#define SS_REALSIZEIMAGE 0x800
+#endif
+
+IDD_ABOUT DIALOG 0, 0, xs, ys  MY_MODAL_DIALOG_STYLE  MY_FONT
+CAPTION KPP_CAPTION_ABOUT
+{
+  DEFPUSHBUTTON  "OK", IDOK, bx1, by, bxs, bys
+  PUSHBUTTON  "www.7-zip.org", IDB_ABOUT_HOMEPAGE, bx2, by, bxs, bys
+  ICON   IDI_LOGO, -1, m, m, 32, 32, SS_REALSIZEIMAGE
+
+  /* The version, date and credit lines are filled in at run time by
+     CAboutDialog::OnInit, so that the version and copyright macros stay the
+     single source of truth (the resource compiler cannot concatenate them). */
+  LTEXT  "", IDT_ABOUT_VERSION,       m, 46, xc, 8
+  LTEXT  "", IDT_ABOUT_DATE,          m, 58, xc, 8
+  LTEXT  "", IDT_ABOUT_KPP_COPYRIGHT, m, 74, xc, 8
+
+  LTEXT  KPP_ABOUT_CREDITS_LABEL, -1, m, 92, xc, 8
+  LTEXT  "", IDT_ABOUT_CREDIT_7ZIP,   m + 6, 104, (xc - 6), 8
+  LTEXT  "", IDT_ABOUT_CREDIT_DARK,   m + 6, 116, (xc - 6), 8
+  LTEXT  "", IDT_ABOUT_CREDIT_DMVER,  m + 6, 128, (xc - 6), 8
+
+  LTEXT  KPP_ABOUT_FREE_SOFTWARE, IDT_ABOUT_INFO, m, y, xc, (by - y - 1)
+}

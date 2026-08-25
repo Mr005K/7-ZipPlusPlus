@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<!--
+  7-Zip++ sparse MSIX package.
+
+  Windows 11's main context menu only shows commands published by a packaged
+  application. 7-Zip already implements IExplorerCommand, but registering it the
+  classic way (shellex\ContextMenuHandlers) only reaches the legacy
+  "Show more options" menu. This sparse package points Explorer at that same COM
+  object so the commands also appear in the Windows 11 menu, while the program
+  itself stays a normal Win32 install on disk (AllowExternalContent).
+
+  The Clsid below must stay in sync with CLSID_CZipContextMenu in
+  CPP/7zip/UI/Explorer/DllExportsExplorer.cpp.
+-->
+
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap10="http://schemas.microsoft.com/appx/manifest/uap/windows10/10"
+  xmlns:desktop4="http://schemas.microsoft.com/appx/manifest/desktop/windows10/4"
+  xmlns:desktop5="http://schemas.microsoft.com/appx/manifest/desktop/windows10/5"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  xmlns:rescap="http://schemas.microsoft.com/appx/manifest/foundation/windows10/restrictedcapabilities"
+  IgnorableNamespaces="uap uap10 desktop4 desktop5 com rescap">
+
+  <Identity
+    Name="KCORP.7ZipPlusPlus"
+    Publisher="CN=K-CORP"
+    Version="1.1.0.0"
+    ProcessorArchitecture="x64" />
+
+  <Properties>
+    <DisplayName>7-Zip++</DisplayName>
+    <PublisherDisplayName>K-CORP</PublisherDisplayName>
+    <Logo>Assets\StoreLogo.png</Logo>
+    <!-- Sparse package: the payload lives in the normal install directory. -->
+    <uap10:AllowExternalContent>true</uap10:AllowExternalContent>
+  </Properties>
+
+  <Resources>
+    <Resource Language="en-us" />
+  </Resources>
+
+  <Dependencies>
+    <!-- The modern context menu extension point requires Windows 11. -->
+    <TargetDeviceFamily Name="Windows.Desktop" MinVersion="10.0.22000.0" MaxVersionTested="10.0.26100.0" />
+  </Dependencies>
+
+  <Capabilities>
+    <rescap:Capability Name="runFullTrust" />
+  </Capabilities>
+
+  <Applications>
+    <Application
+      Id="SevenZipPlusPlus"
+      Executable="7zFM.exe"
+      uap10:TrustLevel="mediumIL"
+      uap10:RuntimeBehavior="win32App">
+
+      <uap:VisualElements
+        DisplayName="7-Zip++"
+        Description="7-Zip++ file archiver"
+        BackgroundColor="transparent"
+        Square150x150Logo="Assets\Square150x150Logo.png"
+        Square44x44Logo="Assets\Square44x44Logo.png"
+        AppListEntry="none" />
+
+      <Extensions>
+
+        <!-- The Windows 11 context menu entries. -->
+        <desktop4:Extension Category="windows.fileExplorerContextMenus">
+          <desktop4:FileExplorerContextMenus>
+            <desktop5:ItemType Type="*">
+              <desktop5:Verb Id="SevenZipPlusPlus" Clsid="6FD0440C-DCCF-453C-914B-0A5FCEFECA83" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type="Directory">
+              <desktop5:Verb Id="SevenZipPlusPlus" Clsid="6FD0440C-DCCF-453C-914B-0A5FCEFECA83" />
+            </desktop5:ItemType>
+            <desktop5:ItemType Type="Directory\Background">
+              <desktop5:Verb Id="SevenZipPlusPlus" Clsid="6FD0440C-DCCF-453C-914B-0A5FCEFECA83" />
+            </desktop5:ItemType>
+            <!-- The schema allows only "*", ".ext", "Directory" and
+                 "Directory\Background" here; drives are covered by the classic
+                 registration the installer also writes. -->
+          </desktop4:FileExplorerContextMenus>
+        </desktop4:Extension>
+
+        <!-- The in-process handler Explorer loads for those verbs. -->
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:SurrogateServer DisplayName="7-Zip++ Shell Extension">
+              <com:Class
+                Id="6FD0440C-DCCF-453C-914B-0A5FCEFECA83"
+                Path="7-zip.dll"
+                ThreadingModel="STA" />
+            </com:SurrogateServer>
+          </com:ComServer>
+        </com:Extension>
+
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>
