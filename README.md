@@ -22,34 +22,12 @@ themes, and workflow improvements that are useful in everyday desktop use.
 - Automatic extraction-folder naming
 - Enhanced Windows 11 Explorer integration
 - Additional toolbar/icon customization
-- K-CORP-specific settings and UI improvements
-
-### Experimental
-
-7-Zip++ is also used as a testing ground for experimental UI,
-integration, and workflow modifications.
-
-Features may therefore change significantly between releases.
-
----
-
-## 🖥️ Screenshots
-
-_Add screenshots here._
 
 ---
 
 ## 📦 Installation
 
-Download the latest release from the
-[Releases](../../releases) page.
-
 7-Zip++ is currently intended for Windows x64 systems.
-
-### Portable usage
-
-The application may also be run directly from its extracted directory,
-depending on the release configuration.
 
 ---
 
@@ -168,14 +146,13 @@ independently of the upstream 7-Zip project.
 
 ## 🧪 Development Philosophy
 
-7-Zip++ exists primarily as a personal K-CORP project for experimenting
+7-Zip++ exists primarily as a personal project for experimenting
 with improvements to mature Windows software.
 
 The goal is simple:
 
 > Keep the excellent underlying archive functionality of 7-Zip while
-> making the Windows experience feel more polished, configurable, and
-> pleasant to use.
+> making the Windows experience feel more feature rich with quality of life and other additions
 
 Some changes may eventually be proposed upstream where appropriate.
 Others are intentionally specific to 7-Zip++.
@@ -184,14 +161,8 @@ Others are intentionally specific to 7-Zip++.
 
 ## 🏢 K-CORP
 
-**7-Zip++ is a K-CORP project by Mr005K.**
-
 K-CORP is the umbrella used for my personal software forks,
 experiments, utilities, and custom applications.
-
-Other K-CORP projects may be found on my GitHub profile:
-
-**https://github.com/Mr005K**
 
 ---
 
